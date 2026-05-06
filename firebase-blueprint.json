@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "GymBooking": {
+      "title": "Gym Booking",
+      "description": "Free trial or session booking record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "goal": { "type": "string" },
+        "preferredTime": { "type": "string" },
+        "program": { "type": "string" },
+        "source": { "type": "string" },
+        "status": { "type": "string", "enum": ["Confirmed", "Pending", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "goal", "preferredTime"]
+    },
+    "GymLead": {
+      "title": "Gym Lead",
+      "description": "Potential member lead captured via chat",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "interest": { "type": "string" },
+        "goal": { "type": "string" },
+        "chatSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "gym_bookings": {
+      "schema": "GymBooking",
+      "description": "Collection of trial session bookings"
+    },
+    "gym_leads": {
+      "schema": "GymLead",
+      "description": "Collection of potential member leads"
+    }
+  }
+}
